@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="mainPane"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.MainController"
+      spacing="10"
+      style="-fx-background-color: #0f1f33;
+             -fx-padding: 15;">
+
+    <!-- TITLE -->
+    <Label text="📋 Task Management System"
+           style="-fx-font-size: 28px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: white;
+                  -fx-padding: 10;
+                  -fx-background-color: #162b45;
+                  -fx-background-radius: 10;"/>
+
+    <!-- MENU -->
+    <MenuBar style="-fx-background-color: white;">
+
+        <Menu text="File">
+            <MenuItem text="Exit" onAction="#exitApplication"/>
+        </Menu>
+
+        <Menu text="View">
+            <MenuItem text="Font Style" onAction="#changeFontStyle"/>
+            <MenuItem text="Refresh" onAction="#refreshDisplay"/>
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#showAbout"/>
+        </Menu>
+
+    </MenuBar>
+
+    <!-- MAIN CONTENT -->
+    <SplitPane dividerPositions="0.4"
+               VBox.vgrow="ALWAYS"
+               style="-fx-background-color: transparent;">
+
+        <!-- LEFT SIDE -->
+        <VBox spacing="10"
+              style="-fx-background-color: white;
+                     -fx-padding: 12;
+                     -fx-background-radius: 12;">
+
+            <Label text="📌 Tasks"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #0f1f33;"/>
+
+            <ListView fx:id="taskListView"
+                      VBox.vgrow="ALWAYS"/>
+
+            <Label fx:id="totalTasksLabel"
+                   style="-fx-text-fill: #333;
+                          -fx-font-weight: bold;"/>
+
+        </VBox>
+
+        <!-- RIGHT SIDE -->
+        <VBox spacing="10"
+              style="-fx-background-color: white;
+                     -fx-padding: 15;
+                     -fx-background-radius: 12;">
+
+            <Label text="➕ Add New Task"
+                   style="-fx-font-size: 16px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #0f1f33;"/>
+
+            <TextField fx:id="titleField" promptText="Task Title"/>
+            <ComboBox fx:id="statusCombo" promptText="Status"/>
+            <TextField fx:id="addedByField" promptText="Added By"/>
+            <DatePicker fx:id="datePicker"/>
+
+            <!-- BLUE BUTTON -->
+            <Button text="Add Task"
+                    onAction="#addTask"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 6;"/>
+
+            <Separator/>
+
+            <Label text="📊 Analysis"
+                   style="-fx-font-weight: bold;
+                          -fx-text-fill: #0f1f33;"/>
+
+            <Button text="Tasks by User"
+                    onAction="#viewTasksByUser"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Button text="Earliest 4 Tasks"
+                    onAction="#showEarliestFourTasks"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Button text="Special Tasks"
+                    onAction="#findSpecialTasks"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Button text="Most Active User"
+                    onAction="#showMostActiveContributor"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Button text="Open/Closed Count"
+                    onAction="#countOpenClosedTasks"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Button text="Count by User"
+                    onAction="#countTasksByUser"
+                    style="-fx-background-color: #4dabf7;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 6;"/>
+
+            <Separator/>
+
+            <Label text="📄 Results"
+                   style="-fx-font-weight: bold;"/>
+
+            <TextArea fx:id="resultArea"
+                      prefHeight="180"
+                      wrapText="true"/>
+
+        </VBox>
+
+    </SplitPane>
+
+</VBox>
